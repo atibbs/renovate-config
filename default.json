@@ -1,0 +1,58 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Andrew's shared Renovate policy. Repos opt in with {\"extends\": [\"github>atibbs/renovate-config\"]}. Public so public repos can use it too.",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    "group:allNonMajor",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "America/Los_Angeles",
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"],
+    "automerge": true
+  },
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "minimumReleaseAge": null,
+    "vulnerabilityFixStrategy": "highest"
+  },
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "Non-major updates merge themselves once every status check passes.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "Majors always wait for Andrew.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major-update"]
+    },
+    {
+      "description": "0.x minors are breaking under semver — treat like majors.",
+      "matchCurrentVersion": "<1.0.0",
+      "matchUpdateTypes": ["minor"],
+      "automerge": false
+    },
+    {
+      "description": "Strapi CMSes deploy to Railway with DB migrations; never auto-merge them.",
+      "matchFileNames": ["cms/**"],
+      "automerge": false,
+      "addLabels": ["cms"]
+    },
+    {
+      "description": "Keep CMS non-majors out of the app's all-non-major group so they can't block it.",
+      "matchFileNames": ["cms/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "cms non-major dependencies"
+    }
+  ]
+}
