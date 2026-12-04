@@ -26,9 +26,14 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "description": "npm 12 defaults allow-remote=none and refuses tarballs of bundleDependencies packages (e.g. @tailwindcss/oxide-wasm32-wasi), so every npm lockfile update fails with EALLOWREMOTE. Keep Renovate on npm 11 until that is fixed upstream.",
+      "description": "Generate lockfiles with the npm our CI uses (npm 10, bundled with Node 20/22). Newer npm writes lockfiles CI rejects: npm 12 refuses bundleDependencies tarballs (EALLOWREMOTE on @tailwindcss/oxide-wasm32-wasi), and npm 11+ omits optional peers that npm 10 `npm ci` requires (\"Missing: date-fns@4.4.0\"). Raise this when CI moves to a newer npm.",
       "matchManagers": ["npm"],
-      "constraints": { "npm": "<12" }
+      "constraints": { "npm": "^10" }
+    },
+    {
+      "description": "Pins and lock file maintenance carry no release timestamp, so minimumReleaseAge leaves renovate/stability-days pending forever. Pins add no new code; lock file maintenance is already monthly.",
+      "matchUpdateTypes": ["pin", "pinDigest", "lockFileMaintenance"],
+      "minimumReleaseAge": null
     },
     {
       "description": "Non-major updates merge themselves once every status check passes.",
