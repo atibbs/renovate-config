@@ -26,6 +26,11 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
+      "description": "npm 12 defaults allow-remote=none and refuses tarballs of bundleDependencies packages (e.g. @tailwindcss/oxide-wasm32-wasi), so every npm lockfile update fails with EALLOWREMOTE. Keep Renovate on npm 11 until that is fixed upstream.",
+      "matchManagers": ["npm"],
+      "constraints": { "npm": "<12" }
+    },
+    {
       "description": "Non-major updates merge themselves once every status check passes.",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
       "automerge": true
